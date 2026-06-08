@@ -1,0 +1,491 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ModalReserva from '../components/ModalReserva.astro';
+import ModalCamioneta from '../components/ModalCamioneta.astro';
+import { supabase } from '../lib/supabase';
+
+const { data: habitaciones } = await supabase
+  .from('habitaciones')
+  .select('*')
+  .order('numero', { ascending: true });
+
+const estandar = habitaciones?.filter(h => h.tipo === 'Estándar') ?? [];
+const deluxe   = habitaciones?.filter(h => h.tipo === 'Deluxe')   ?? [];
+const suite    = habitaciones?.filter(h => h.tipo === 'Suite')     ?? [];
+---
+
+<Layout>
+
+  <!-- Hero -->
+  <section class="bg-[#0a3c5a] py-16 px-6 text-center">
+    <p class="text-xs tracking-[5px] uppercase text-amber-300 font-semibold mb-3">
+      Hotel Maya Bay
+    </p>
+    <h1 class="text-4xl font-light text-amber-100 mb-3">
+      Reserva tu <span class="font-semibold">Estancia</span>
+    </h1>
+    <div class="w-10 h-0.5 bg-amber-400 mx-auto mb-4"></div>
+    <p class="text-sky-300 text-sm max-w-xl mx-auto">
+      Completa el formulario y asegura tu lugar en el paraíso.
+    </p>
+  </section>
+
+  <main class="py-12 px-6 bg-stone-50">
+    <div class="max-w-2xl mx-auto flex flex-col gap-6">
+
+      <!-- Paso 1: Personas -->
+      <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibold mb-1">Paso 1</p>
+        <h2 class="text-xl font-bold text-[#0a3c5a] mb-6">¿Cuántas personas?</h2>
+        <div class="flex flex-row gap-4">
+
+          <div onclick="seleccionarPersonas(1)" id="pers-1"
+               class="flex-1 border-2 border-stone-200 rounded-2xl p-5 cursor-pointer
+                      text-center hover:border-[#0a3c5a] hover:shadow-md
+                      transition-all duration-200">
+            <p class="text-sm font-bold text-[#0a3c5a]">1 persona</p>
+          </div>
+
+          <div onclick="seleccionarPersonas(2)" id="pers-2"
+               class="flex-1 border-2 border-stone-200 rounded-2xl p-5 cursor-pointer
+                      text-center hover:border-[#0a3c5a] hover:shadow-md
+                      transition-all duration-200">
+            <p class="text-sm font-bold text-[#0a3c5a]">2 personas</p>
+          </div>
+
+          <div onclick="seleccionarPersonas(3)" id="pers-3"
+               class="flex-1 border-2 border-stone-200 rounded-2xl p-5 cursor-pointer
+                      text-center hover:border-[#0a3c5a] hover:shadow-md
+                      transition-all duration-200">
+            <p class="text-sm font-bold text-[#0a3c5a]">3+ personas</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Paso 2: Datos -->
+      <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibold mb-1">Paso 2</p>
+        <h2 class="text-xl font-bold text-[#0a3c5a] mb-6">Tus datos</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+              Nombre
+            </label>
+            <input id="input-nombre" type="text" placeholder="Tu nombre completo"
+                   class="border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+                          focus:outline-none focus:border-[#0a3c5a] focus:ring-1
+                          focus:ring-[#0a3c5a]/20 transition-all duration-200"/>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+              Teléfono
+            </label>
+            <input id="input-telefono" type="tel" placeholder="+66 00 000 000"
+                   class="border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+                          focus:outline-none focus:border-[#0a3c5a] focus:ring-1
+                          focus:ring-[#0a3c5a]/20 transition-all duration-200"/>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+              Entrada
+            </label>
+            <input id="input-entrada" type="date"
+                   class="border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+                          focus:outline-none focus:border-[#0a3c5a] focus:ring-1
+                          focus:ring-[#0a3c5a]/20 transition-all duration-200"/>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+              Salida
+            </label>
+            <input id="input-salida" type="date"
+                   class="border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+                          focus:outline-none focus:border-[#0a3c5a] focus:ring-1
+                          focus:ring-[#0a3c5a]/20 transition-all duration-200"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Habitación -->
+      <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibold mb-1">Paso 3</p>
+        <h2 class="text-xl font-bold text-[#0a3c5a] mb-6">Habitación</h2>
+
+        <div class="flex flex-row gap-4 mb-4">
+
+          <div onclick="abrirModalHab('Estándar')"
+               class="flex-1 border-2 border-stone-200 rounded-2xl p-5 cursor-pointer
+                      text-center hover:border-[#0a3c5a] hover:shadow-md
+                      transition-all duration-200">
+            <p class="text-xs tracking-[2px] uppercase text-amber-400 font-semibold mb-2">
+              Vista jardín
+            </p>
+            <h3 class="text-sm font-bold text-[#0a3c5a] mb-1">Estándar</h3>
+            <p class="text-xs text-gray-400 mb-2">
+              {estandar.filter(h => h.estado === 'disponible').length} disponibles
+            </p>
+            <p class="text-base font-bold text-amber-500">
+              $120<span class="text-xs font-normal text-gray-400">/noche</span>
+            </p>
+          </div>
+
+          <div onclick="abrirModalHab('Deluxe')"
+               class="flex-1 border-2 border-stone-200 rounded-2xl p-5 cursor-pointer
+                      text-center hover:border-[#0a3c5a] hover:shadow-md
+                      transition-all duration-200">
+            <p class="text-xs tracking-[2px] uppercase text-amber-400 font-semibold mb-2">
+              Vista al mar
+            </p>
+            <h3 class="text-sm font-bold text-[#0a3c5a] mb-1">Deluxe</h3>
+            <p class="text-xs text-gray-400 mb-2">
+              {deluxe.filter(h => h.estado === 'disponible').length} disponibles
+            </p>
+            <p class="text-base font-bold text-amber-500">
+              $200<span class="text-xs font-normal text-gray-400">/noche</span>
+            </p>
+          </div>
+
+          <div onclick="abrirModalHab('Suite')"
+               class="flex-1 border-2 border-stone-200 rounded-2xl p-5 cursor-pointer
+                      text-center hover:border-[#0a3c5a] hover:shadow-md
+                      transition-all duration-200">
+            <p class="text-xs tracking-[2px] uppercase text-amber-400 font-semibold mb-2">
+              Panorámica
+            </p>
+            <h3 class="text-sm font-bold text-[#0a3c5a] mb-1">Suite</h3>
+            <p class="text-xs text-gray-400 mb-2">
+              {suite.filter(h => h.estado === 'disponible').length} disponibles
+            </p>
+            <p class="text-base font-bold text-amber-500">
+              $350<span class="text-xs font-normal text-gray-400">/noche</span>
+            </p>
+          </div>
+
+        </div>
+
+        <div id="hab-confirmada"
+             class="hidden bg-amber-50 border border-amber-200 rounded-xl
+                    px-4 py-3 text-xs text-amber-800 font-semibold text-center">
+        </div>
+      </div>
+
+      <!-- Paso 4: Traslado -->
+      <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibold mb-1">Paso 4</p>
+        <h2 class="text-xl font-bold text-[#0a3c5a] mb-6">Traslado al aeropuerto</h2>
+
+        <div class="border-2 border-stone-200 rounded-2xl p-5 mb-5 cursor-pointer"
+             onclick="toggleTraslado()">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-[#0a3c5a]">¿Necesitas traslado?</p>
+              <p class="text-xs text-gray-400 mt-0.5">3 camionetas · 16 pasajeros c/u</p>
+            </div>
+            <div id="toggle-bg"
+                 class="w-11 h-6 bg-stone-200 rounded-full relative
+                        transition-colors duration-200 flex-shrink-0">
+              <div id="toggle-dot"
+                   class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full
+                          shadow transition-transform duration-200"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="traslado-section" class="hidden flex-col gap-4">
+
+          <button onclick="abrirModalCam()"
+                  class="w-full border-2 border-stone-200 hover:border-[#0a3c5a]
+                         rounded-2xl py-4 text-sm font-bold text-[#0a3c5a]
+                         hover:shadow-md transition-all duration-200">
+            Seleccionar camioneta y asiento
+          </button>
+
+          <div id="cam-confirmada"
+               class="hidden bg-amber-50 border border-amber-200 rounded-xl
+                      px-4 py-3 text-xs text-amber-800 font-semibold text-center">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+                Fecha y hora del vuelo
+              </label>
+              <input id="traslado-fecha" type="datetime-local"
+                     class="border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+                            focus:outline-none focus:border-[#0a3c5a] transition-all duration-200"/>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+                Tipo
+              </label>
+              <select id="traslado-tipo"
+                      class="border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+                             focus:outline-none focus:border-[#0a3c5a] transition-all
+                             duration-200 bg-white">
+                <option value="check-in">Check-in (llegada)</option>
+                <option value="check-out">Check-out (salida)</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Paso 5: Resumen -->
+      <div class="bg-white rounded-3xl p-8 shadow-sm">
+        <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibond mb-1">Paso 5</p>
+        <h2 class="text-xl font-bold text-[#0a3c5a] mb-6">Resumen</h2>
+
+        <div class="bg-stone-50 rounded-2xl p-5 flex flex-col divide-y divide-stone-200">
+          <div class="flex justify-between text-sm py-3">
+            <span class="text-gray-400">Personas</span>
+            <span id="res-personas" class="font-semibold text-[#0a3c5a]">—</span>
+          </div>
+          <div class="flex justify-between text-sm py-3">
+            <span class="text-gray-400">Habitación</span>
+            <span id="res-habitacion" class="font-semibold text-[#0a3c5a]">—</span>
+          </div>
+          <div class="flex justify-between text-sm py-3">
+            <span class="text-gray-400">Entrada</span>
+            <span id="res-entrada" class="font-semibold text-[#0a3c5a]">—</span>
+          </div>
+          <div class="flex justify-between text-sm py-3">
+            <span class="text-gray-400">Salida</span>
+            <span id="res-salida" class="font-semibold text-[#0a3c5a]">—</span>
+          </div>
+          <div class="flex justify-between text-sm py-3">
+            <span class="text-gray-400">Noches</span>
+            <span id="res-noches" class="font-semibold text-[#0a3c5a]">—</span>
+          </div>
+          <div class="flex justify-between text-sm py-3">
+            <span class="text-gray-400">Traslado</span>
+            <span id="res-traslado" class="font-semibold text-[#0a3c5a]">No incluido</span>
+          </div>
+          <div class="flex justify-between py-4 font-bold text-[#0a3c5a]">
+            <span>Total estimado</span>
+            <span id="res-total" class="text-amber-500 text-2xl">$0</span>
+          </div>
+        </div>
+
+        <button id="btn-confirmar" onclick="confirmarReserva()"
+                class="w-full mt-6 bg-[#0a3c5a] hover:bg-amber-400 hover:text-amber-900
+                       text-white font-bold py-4 rounded-2xl transition-all duration-200
+                       text-sm tracking-widest disabled:opacity-40 disabled:cursor-not-allowed">
+          Confirmar Reserva
+        </button>
+        <p id="msg-error"
+           class="hidden text-red-400 text-xs text-center mt-3 font-medium"></p>
+        <p id="msg-exito"
+           class="hidden text-emerald-500 text-sm text-center mt-4 font-semibold">
+          Reserva confirmada. Te esperamos en Maya Bay.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <ModalReserva />
+  <ModalCamioneta />
+
+</Layout>
+
+<script>
+  const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
+  const SUPABASE_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+
+  let personasSeleccionadas       = 0;
+  let habitacionSeleccionada: any = null;
+  let trasladoActivo              = false;
+  let camionetaSeleccionada: any  = null;
+
+  // ── Personas ────────────────────────────────────────────────
+  function seleccionarPersonas(num: number) {
+    personasSeleccionadas = num;
+
+    [1, 2, 3].forEach(n => {
+      const el = document.getElementById(`pers-${n}`)!;
+      el.classList.remove('border-[#0a3c5a]', 'bg-sky-50', 'shadow-md');
+      el.classList.add('border-stone-200');
+    });
+
+    const el = document.getElementById(`pers-${num}`)!;
+    el.classList.remove('border-stone-200');
+    el.classList.add('border-[#0a3c5a]', 'bg-sky-50', 'shadow-md');
+
+    actualizarResumen();
+  }
+
+  // ── Escuchar habitación confirmada ───────────────────────────
+  window.addEventListener('habitacionConfirmada', (e: any) => {
+    habitacionSeleccionada = e.detail;
+
+    const info = document.getElementById('hab-confirmada')!;
+    info.textContent = `Hab. ${e.detail.numero} — ${e.detail.tipo} · $${e.detail.precio}/noche`;
+    info.classList.remove('hidden');
+
+    actualizarResumen();
+  });
+
+  // ── Escuchar camioneta confirmada ────────────────────────────
+  window.addEventListener('camionetaConfirmada', (e: any) => {
+    camionetaSeleccionada = e.detail;
+
+    const info = document.getElementById('cam-confirmada')!;
+    info.textContent = `${e.detail.placa} · Asiento ${e.detail.asiento}`;
+    info.classList.remove('hidden');
+
+    actualizarResumen();
+  });
+
+  // ── Toggle traslado ─────────────────────────────────────────
+  function toggleTraslado() {
+    trasladoActivo = !trasladoActivo;
+    const section  = document.getElementById('traslado-section')!;
+    const bg       = document.getElementById('toggle-bg')!;
+    const dot      = document.getElementById('toggle-dot')!;
+
+    if (trasladoActivo) {
+      section.classList.remove('hidden');
+      section.classList.add('flex');
+      bg.classList.replace('bg-stone-200', 'bg-[#0a3c5a]');
+      dot.style.transform = 'translateX(20px)';
+    } else {
+      section.classList.remove('flex');
+      section.classList.add('hidden');
+      bg.classList.replace('bg-[#0a3c5a]', 'bg-stone-200');
+      dot.style.transform = 'translateX(0)';
+      camionetaSeleccionada = null;
+      document.getElementById('cam-confirmada')!.classList.add('hidden');
+    }
+    actualizarResumen();
+  }
+
+  // ── Resumen en tiempo real ──────────────────────────────────
+  function actualizarResumen() {
+    const entrada = (document.getElementById('input-entrada') as HTMLInputElement).value;
+    const salida  = (document.getElementById('input-salida')  as HTMLInputElement).value;
+
+    let noches = 0;
+    if (entrada && salida) {
+      noches = Math.max(0, Math.round(
+        (new Date(salida).getTime() - new Date(entrada).getTime()) / 86400000
+      ));
+    }
+
+    const precio = habitacionSeleccionada?.precio ?? 0;
+    const total  = noches * precio;
+
+    const labels: Record<number, string> = {
+      1: '1 persona', 2: '2 personas', 3: '3+ personas'
+    };
+
+    document.getElementById('res-personas')!.textContent =
+      personasSeleccionadas ? labels[personasSeleccionadas] : '—';
+    document.getElementById('res-habitacion')!.textContent =
+      habitacionSeleccionada
+        ? `Hab. ${habitacionSeleccionada.numero} — ${habitacionSeleccionada.tipo}`
+        : '—';
+    document.getElementById('res-entrada')!.textContent =
+      entrada ? new Date(entrada + 'T12:00').toLocaleDateString('es-MX', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      }) : '—';
+    document.getElementById('res-salida')!.textContent =
+      salida ? new Date(salida + 'T12:00').toLocaleDateString('es-MX', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      }) : '—';
+    document.getElementById('res-noches')!.textContent =
+      noches > 0 ? `${noches} noche${noches > 1 ? 's' : ''}` : '—';
+    document.getElementById('res-traslado')!.textContent =
+      camionetaSeleccionada
+        ? `${camionetaSeleccionada.placa} · Asiento ${camionetaSeleccionada.asiento}`
+        : trasladoActivo ? 'Pendiente de selección' : 'No incluido';
+    document.getElementById('res-total')!.textContent =
+      total > 0 ? `$${total.toLocaleString()}` : '$0';
+  }
+
+  // ── Confirmar reserva ───────────────────────────────────────
+  async function confirmarReserva() {
+    const nombre   = (document.getElementById('input-nombre')   as HTMLInputElement).value.trim();
+    const telefono = (document.getElementById('input-telefono') as HTMLInputElement).value.trim();
+    const entrada  = (document.getElementById('input-entrada')  as HTMLInputElement).value;
+    const salida   = (document.getElementById('input-salida')   as HTMLInputElement).value;
+    const errEl    = document.getElementById('msg-error')!;
+
+    errEl.classList.add('hidden');
+
+    if (!nombre || !telefono || !entrada || !salida || !habitacionSeleccionada) {
+      errEl.textContent = 'Por favor completa todos los campos y selecciona una habitación.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    // 1. Insertar reserva
+    const resReserva = await fetch(`${SUPABASE_URL}/rest/v1/reservas_habitacion`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json', Prefer: 'return=representation',
+      },
+      body: JSON.stringify({
+        cliente_nombre:   nombre,
+        cliente_telefono: telefono,
+        habitacion_id:    habitacionSeleccionada.id,
+        fecha_entrada:    entrada,
+        fecha_salida:     salida,
+      }),
+    });
+
+    if (!resReserva.ok) {
+      errEl.textContent = 'Error al guardar la reserva.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    const [reserva] = await resReserva.json();
+
+    // 2. Marcar habitación ocupada
+    await fetch(`${SUPABASE_URL}/rest/v1/habitaciones?id=eq.${habitacionSeleccionada.id}`, {
+      method: 'PATCH',
+      headers: {
+        apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ estado: 'ocupada' }),
+    });
+
+    // 3. Traslado si aplica
+    if (trasladoActivo && camionetaSeleccionada) {
+      const fecha = (document.getElementById('traslado-fecha') as HTMLInputElement).value;
+      const tipo  = (document.getElementById('traslado-tipo')  as HTMLSelectElement).value;
+      if (fecha) {
+        await fetch(`${SUPABASE_URL}/rest/v1/reservas_traslado`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            reserva_habitacion_id: reserva.id,
+            camioneta_id:          camionetaSeleccionada.id,
+            fecha_hora:            fecha,
+            num_pasajeros:         camionetaSeleccionada.asiento,
+            tipo:                  tipo,
+          }),
+        });
+      }
+    }
+
+    // 4. Exito
+    document.getElementById('msg-exito')!.classList.remove('hidden');
+    document.getElementById('btn-confirmar')!.setAttribute('disabled', 'true');
+  }
+
+  ['input-entrada', 'input-salida'].forEach(id => {
+    document.getElementById(id)!.addEventListener('change', actualizarResumen);
+  });
+
+  (window as any).seleccionarPersonas = seleccionarPersonas;
+  (window as any).toggleTraslado      = toggleTraslado;
+  (window as any).confirmarReserva    = confirmarReserva;
+</script>

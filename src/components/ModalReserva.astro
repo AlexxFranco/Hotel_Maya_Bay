@@ -1,0 +1,148 @@
+---
+---
+
+<div id="modal-habitacion"
+     class="hidden fixed inset-0 bg-[#0a1e30]/70 z-50 flex items-center
+            justify-center p-4 backdrop-blur-sm">
+  <div class="bg-white rounded-3xl max-w-3xl w-full p-8 relative
+              flex flex-col md:flex-row gap-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+
+    <button onclick="cerrarModalHab()"
+            class="absolute top-5 right-5 text-gray-400 hover:text-gray-700
+                   text-xl transition-colors">✕</button>
+
+    <div class="flex-1">
+      <p id="hab-modal-title" class="text-lg font-bold text-[#0a3c5a] mb-1"></p>
+      <p class="text-xs text-gray-400 mb-4">Selecciona una habitación disponible</p>
+
+      <div class="flex gap-4 mb-5">
+        <div class="flex items-center gap-1.5 text-xs text-gray-500">
+          <div class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300"></div>
+          Disponible
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-gray-500">
+          <div class="w-3 h-3 rounded bg-red-100 border border-red-300"></div>
+          Ocupada
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-gray-500">
+          <div class="w-3 h-3 rounded bg-amber-100 border border-amber-400"></div>
+          Seleccionada
+        </div>
+      </div>
+
+      <div id="hab-grid" class="grid gap-2"></div>
+    </div>
+
+    <div class="w-full md:w-48 flex-shrink-0 flex flex-col justify-center gap-4">
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-center">
+        <p class="text-xs text-amber-600 font-semibold uppercase tracking-widest mb-2">
+          Seleccionada
+        </p>
+        <p id="hab-numero-display"
+           class="text-3xl font-bold text-[#0a3c5a] mb-1">—</p>
+        <p id="hab-tipo-display"
+           class="text-xs text-gray-400">Elige una habitación</p>
+      </div>
+
+      <button id="btn-confirmar-hab" disabled onclick="confirmarHabitacion()"
+              class="w-full bg-[#0a3c5a] hover:bg-amber-400 hover:text-amber-900
+                     text-white font-bold py-3 rounded-xl transition-all duration-200
+                     text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+        Confirmar
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let _habData: any[]       = [];
+  let _habSeleccionada: any = null;
+
+  async function abrirModalHab(tipo: string) {
+    _habSeleccionada = null;
+
+    const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
+    const SUPABASE_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/habitaciones?tipo=eq.${encodeURIComponent(tipo)}&order=numero.asc`,
+      { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
+    );
+    _habData = await res.json();
+
+    document.getElementById('hab-modal-title')!.textContent     = `Habitaciones ${tipo}`;
+    document.getElementById('hab-numero-display')!.textContent  = '—';
+    document.getElementById('hab-tipo-display')!.textContent    = 'Elige una habitación';
+    (document.getElementById('btn-confirmar-hab') as HTMLButtonElement).disabled = true;
+
+    renderHabGrid();
+
+    document.getElementById('modal-habitacion')!.classList.remove('hidden');
+    document.getElementById('modal-habitacion')!.classList.add('flex');
+  }
+
+  function renderHabGrid() {
+    const grid = document.getElementById('hab-grid')!;
+    grid.style.gridTemplateColumns = 'repeat(5, minmax(0, 1fr))';
+    grid.innerHTML = '';
+
+    _habData.forEach(hab => {
+      const ocupada = hab.estado === 'ocupada';
+      const cell    = document.createElement('div');
+      cell.className = `flex flex-col items-center justify-center w-full aspect-square
+        rounded-xl border-2 text-xs font-bold transition-all duration-150
+        ${ocupada
+          ? 'bg-red-50 border-red-200 text-red-400 cursor-not-allowed'
+          : 'bg-emerald-50 border-emerald-200 text-emerald-700 cursor-pointer hover:scale-105'}`;
+      cell.innerHTML = `<span>${hab.numero}</span>`;
+      if (!ocupada) cell.addEventListener('click', () => elegirHab(hab, cell));
+      grid.appendChild(cell);
+    });
+  }
+
+  function elegirHab(hab: any, cell: HTMLElement) {
+    document.querySelectorAll<HTMLElement>('#hab-grid > div').forEach(c => {
+      if (!c.classList.contains('cursor-not-allowed')) {
+        c.classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-700');
+        c.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
+      }
+    });
+
+    cell.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
+    cell.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-700');
+
+    _habSeleccionada = hab;
+    document.getElementById('hab-numero-display')!.textContent = `${hab.numero}`;
+    document.getElementById('hab-tipo-display')!.textContent   = hab.tipo;
+    (document.getElementById('btn-confirmar-hab') as HTMLButtonElement).disabled = false;
+  }
+
+  function confirmarHabitacion() {
+    if (!_habSeleccionada) return;
+
+    window.dispatchEvent(new CustomEvent('habitacionConfirmada', {
+      detail: {
+        id:     _habSeleccionada.id,
+        numero: _habSeleccionada.numero,
+        tipo:   _habSeleccionada.tipo,
+        precio: _habSeleccionada.precio,
+      }
+    }));
+
+    cerrarModalHab();
+  }
+
+  function cerrarModalHab() {
+    document.getElementById('modal-habitacion')!.classList.add('hidden');
+    document.getElementById('modal-habitacion')!.classList.remove('flex');
+  }
+
+  document.getElementById('modal-habitacion')!.addEventListener('click', (e) => {
+    if (e.target === document.getElementById('modal-habitacion')) cerrarModalHab();
+  });
+
+  (window as any).abrirModalHab       = abrirModalHab;
+  (window as any).cerrarModalHab      = cerrarModalHab;
+  (window as any).confirmarHabitacion = confirmarHabitacion;
+</script>

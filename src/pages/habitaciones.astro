@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+
+  <!-- Hero -->
+  <section class="bg-[#0a3c5a] py-16 px-6 text-center">
+    <p class="text-xs tracking-[5px] uppercase text-amber-300 font-semibold mb-3">
+      Hotel Maya Bay
+    </p>
+    <h1 class="text-4xl font-light text-amber-100 mb-3">
+      Nuestras <span class="font-semibold">Habitaciones</span>
+    </h1>
+    <div class="w-10 h-0.5 bg-amber-400 mx-auto mb-4"></div>
+    <p class="text-sky-300 text-sm max-w-xl mx-auto">
+      40 habitaciones diseñadas para ofrecerte el máximo confort
+      frente al mar de Andamán.
+    </p>
+  </section>
+
+  <!-- Tarjetas informativas -->
+  <section class="py-16 px-6 bg-stone-50">
+    <div class="max-w-5xl mx-auto flex flex-col gap-6">
+
+      <!-- Estándar -->
+      <div class="flex flex-col md:flex-row items-stretch bg-white rounded-3xl
+                  overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+        <div class="hidden md:flex w-16 bg-[#0a3c5a] items-center justify-center flex-shrink-0">
+          <span class="text-amber-400 text-xs font-semibold tracking-[3px] uppercase"
+                style="writing-mode:vertical-rl;transform:rotate(180deg)">Estándar</span>
+        </div>
+        <div class="relative w-full md:w-[300px] h-56 md:h-auto flex-shrink-0 overflow-hidden">
+          <img src="/imagenes/estandar.jpg" alt="Estándar"
+               class="w-full h-full object-cover"/>
+          <span class="absolute top-3 left-3 bg-[#0a3c5a]/80 text-amber-300
+                       text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full">
+            10 hab.
+          </span>
+        </div>
+        <div class="flex-1 p-8 flex flex-col justify-center">
+          <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibold mb-2">Vista al jardín · Planta baja</p>
+          <h3 class="text-2xl font-bold text-[#0a3c5a] mb-1">Estándar</h3>
+          <p class="text-xs text-gray-400 tracking-widest mb-4">1 cama doble · 28 m²</p>
+          <div class="w-7 h-0.5 bg-amber-400 mb-4"></div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5 max-w-sm">
+            Habitación cálida y acogedora con todas las amenidades esenciales.
+            Perfecta para estancias tranquilas rodeadas de naturaleza tropical.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🌿 Jardín</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">❄️ A/C</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">📶 WiFi</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🛁 Baño privado</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-2xl font-bold text-amber-500">$120 <span class="text-sm font-normal text-gray-400">/ noche</span></p>
+              <p class="text-xs text-gray-400 mt-0.5">Habitaciones 101 – 110</p>
+            </div>
+            <a href="/reservar"
+               class="bg-[#0a3c5a] hover:bg-amber-400 hover:text-amber-900 text-white
+                      text-xs font-semibold px-5 py-2.5 rounded-full transition-colors duration-200">
+              Reservar →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deluxe -->
+      <div class="flex flex-col md:flex-row items-stretch bg-white rounded-3xl
+                  overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+        <div class="hidden md:flex w-16 bg-[#1a6a8a] items-center justify-center flex-shrink-0">
+          <span class="text-amber-300 text-xs font-semibold tracking-[3px] uppercase"
+                style="writing-mode:vertical-rl;transform:rotate(180deg)">Deluxe</span>
+        </div>
+        <div class="relative w-full md:w-[300px] h-56 md:h-auto flex-shrink-0 overflow-hidden">
+          <img src="/imagenes/deluxe.jpg" alt="Deluxe"
+               class="w-full h-full object-cover"/>
+          <span class="absolute top-3 left-3 bg-[#0a3c5a]/80 text-amber-300
+                       text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full">
+            20 hab.
+          </span>
+        </div>
+        <div class="flex-1 p-8 flex flex-col justify-center">
+          <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibold mb-2">Vista al mar · Primera línea</p>
+          <h3 class="text-2xl font-bold text-[#0a3c5a] mb-1">Deluxe</h3>
+          <p class="text-xs text-gray-400 tracking-widest mb-4">1 cama king · 38 m²</p>
+          <div class="w-7 h-0.5 bg-amber-400 mb-4"></div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5 max-w-sm">
+            Amplia habitación con balcón privado y vista directa al turquesa
+            de Maya Bay. Despierta con el horizonte infinito frente a ti.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🌊 Vista al mar</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🏖️ Balcón</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">❄️ A/C</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🍹 Minibar</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-2xl font-bold text-amber-500">$200 <span class="text-sm font-normal text-gray-400">/ noche</span></p>
+              <p class="text-xs text-gray-400 mt-0.5">Habitaciones 201 – 220</p>
+            </div>
+            <a href="/reservar"
+               class="bg-[#0a3c5a] hover:bg-amber-400 hover:text-amber-900 text-white
+                      text-xs font-semibold px-5 py-2.5 rounded-full transition-colors duration-200">
+              Reservar →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suite -->
+      <div class="flex flex-col md:flex-row items-stretch bg-white rounded-3xl
+                  overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+        <div class="hidden md:flex w-16 bg-[#0d2d42] items-center justify-center flex-shrink-0">
+          <span class="text-amber-400 text-xs font-semibold tracking-[3px] uppercase"
+                style="writing-mode:vertical-rl;transform:rotate(180deg)">Suite</span>
+        </div>
+        <div class="relative w-full md:w-[300px] h-56 md:h-auto flex-shrink-0 overflow-hidden">
+          <img src="/imagenes/suite.png" alt="Suite"
+               class="w-full h-full object-cover"/>
+          <span class="absolute top-3 left-3 bg-amber-400/90 text-amber-900
+                       text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full">
+            Premium
+          </span>
+        </div>
+        <div class="flex-1 p-8 flex flex-col justify-center">
+          <p class="text-xs tracking-[3px] uppercase text-amber-400 font-semibold mb-2">Vista panorámica · Planta alta</p>
+          <h3 class="text-2xl font-bold text-[#0a3c5a] mb-1">Suite</h3>
+          <p class="text-xs text-gray-400 tracking-widest mb-4">2 camas · 60 m²</p>
+          <div class="w-7 h-0.5 bg-amber-400 mb-4"></div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5 max-w-sm">
+            Nuestra habitación más exclusiva. Terraza privada con vista de 180°
+            al mar de Andamán, sala de estar y acabados de lujo incomparables.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🌅 Panorámica</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🛁 Tina</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🍾 Butler</span>
+            <span class="text-xs bg-sky-50 text-[#0a3c5a] px-3 py-1 rounded-full">🏊 Acceso pool</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-2xl font-bold text-amber-500">$350 <span class="text-sm font-normal text-gray-400">/ noche</span></p>
+              <p class="text-xs text-gray-400 mt-0.5">Habitaciones 301 – 310</p>
+            </div>
+            <a href="/reservar"
+               class="bg-[#0a3c5a] hover:bg-amber-400 hover:text-amber-900 text-white
+                      text-xs font-semibold px-5 py-2.5 rounded-full transition-colors duration-200">
+              Reservar →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-[#0a3c5a] py-14 px-6 text-center">
+    <h2 class="text-2xl font-light text-amber-100 tracking-[3px] mb-3">
+      ¿Encontraste tu habitación ideal?
+    </h2>
+    <div class="w-10 h-0.5 bg-amber-400 mx-auto mb-6"></div>
+    <a href="/reservar"
+       class="inline-block bg-amber-400 hover:bg-amber-300 text-amber-900
+              font-semibold py-3 px-10 rounded-full transition-colors duration-300 shadow-md">
+      Hacer una Reserva
+    </a>
+  </section>
+
+</Layout>
